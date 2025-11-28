@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notes App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <div>
+        <h1>Notes App</h1>
+        <p class="subtitle">Create, edit, delete & search notes. Stored in <code>localStorage</code>.</p>
+      </div>
+      <div class="shortcut-hints">
+        <span><strong>Ctrl + N</strong> New note</span>
+        <span><strong>Ctrl + S</strong> Save note</span>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Left Panel -->
+      <section class="left-panel">
+
+        <section class="note-editor-section">
+          <h2 id="editorTitle">New Note</h2>
+
+          <form id="note-form">
+
+            <div class="field">
+              <label>Title</label>
+              <input type="text" id="titleInput" required placeholder="Meeting notes..." />
+            </div>
+
+            <div class="field">
+              <label>Content</label>
+              <textarea id="contentInput" rows="6" required placeholder="Write your note here..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <div class="field">
+                <label>Tags (comma-separated)</label>
+                <input type="text" id="tagsInput" placeholder="work, project" />
+              </div>
+
+              <div class="field">
+                <label>Priority</label>
+                <select id="priorityInput">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button class="btn primary" id="saveBtn">Save Note</button>
+              <button type="button" class="btn" id="clearFormBtn">Clear</button>
+              <button type="button" class="btn danger" id="deleteAllBtn">Delete All</button>
+            </div>
+
+            <p id="editorStatus" class="editor-status">Creating a new note.</p>
+
+          </form>
+        </section>
+
+        <section class="filters-section">
+          <h3>Search & Filter</h3>
+
+          <div class="field">
+            <label>Search</label>
+            <input type="text" id="searchInput" placeholder="Search title, content, names..." />
+          </div>
+
+          <div class="field">
+            <label>Filter by priority</label>
+            <select id="filterPriority">
+              <option value="all">All</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </section>
+
+      </section>
+
+      <!-- Right Panel -->
+      <section class="right-panel">
+        <div class="notes-header">
+          <h2>Notes</h2>
+          <p id="notesCount">0 notes</p>
+        </div>
+
+        <section id="notesList" class="notes-list"></section>
+      </section>
+    </main>
+
+  </div>
+
+  <div id="toast-container" aria-live="polite" class="toast-container"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
